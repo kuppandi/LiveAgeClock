@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Age</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000;color:#fff;font:clamp(1.5rem,8vw,3.5rem) monospace}
+input,button{font:1rem monospace;background:#111;color:#fff;border:1px solid #333;padding:.6rem}
+button{background:none;border:0;color:#666;cursor:pointer;display:block;margin:1rem auto 0}
+</style>
+<main>
+<form id=f hidden><input id=d type=date required> <input type=submit value=OK></form>
+<div id=c hidden><div id=a></div><button id=x>change DOB</button></div>
+</main>
+<script>
+var Y=864e5*365.2425,b,t,k="dob",f=document.getElementById("f"),c=document.getElementById("c"),
+a=document.getElementById("a"),d=document.getElementById("d");
+function tick(){a.textContent=((Date.now()-b)/Y).toFixed(9)}
+function run(){clearInterval(t);if(!document.hidden)t=setInterval(tick,50)}
+function show(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||"");
+if(m){b=new Date(+m[1],m[2]-1,+m[3]).getTime()}
+f.hidden=!!m;c.hidden=!m;clearInterval(t);if(m){tick();run()}}
+f.onsubmit=function(e){e.preventDefault();localStorage.setItem(k,d.value);show(d.value)};
+document.getElementById("x").onclick=function(){localStorage.removeItem(k);show()};
+document.onvisibilitychange=function(){if(b&&!c.hidden){tick();run()}};
+show(localStorage.getItem(k));
+</script>
